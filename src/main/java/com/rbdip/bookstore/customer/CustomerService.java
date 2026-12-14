@@ -15,9 +15,11 @@ public class CustomerService {
 
     @Transactional
     public Customer findOrCreate(String fullName, String address, String phone) {
+        CustomerName name = CustomerName.fromFullName(fullName);
         // The unique constraint also serializes concurrent inserts of the same customer.
-        customerRepository.insertIfAbsent(fullName, address, phone);
-        return customerRepository.findByFullNameAndAddressAndPhone(fullName, address, phone)
+        customerRepository.insertIfAbsent(name.firstName(), name.lastName(), address, phone);
+        return customerRepository.findByFirstNameAndLastNameAndAddressAndPhone(
+                name.firstName(), name.lastName(), address, phone)
                 .orElseThrow(() -> new IllegalStateException("customer could not be resolved"));
     }
 }

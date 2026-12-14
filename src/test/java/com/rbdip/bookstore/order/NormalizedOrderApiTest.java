@@ -35,8 +35,9 @@ class NormalizedOrderApiTest extends AbstractIntegrationTest {
         assertThat(jdbcTemplate.queryForObject(
                 "SELECT COUNT(DISTINCT customer_id) FROM orders", Long.class)).isEqualTo(1L);
         Map<String, Object> customer = jdbcTemplate.queryForMap(
-                "SELECT full_name, address, phone FROM customers");
-        assertThat(customer).containsEntry("full_name", CUSTOMER_NAME)
+                "SELECT first_name, last_name, address, phone FROM customers");
+        assertThat(customer).containsEntry("first_name", "Anna")
+                .containsEntry("last_name", "Sidorova")
                 .containsEntry("address", CUSTOMER_ADDRESS)
                 .containsEntry("phone", phone);
     }
@@ -52,8 +53,8 @@ class NormalizedOrderApiTest extends AbstractIntegrationTest {
         assertThat(countRows("customers")).isEqualTo(2);
         assertThat(jdbcTemplate.queryForObject(
                 "SELECT COUNT(DISTINCT customer_id) FROM orders", Long.class)).isEqualTo(2L);
-        assertThat(jdbcTemplate.queryForList("SELECT full_name FROM customers", String.class))
-                .containsExactlyInAnyOrder(CUSTOMER_NAME, CUSTOMER_NAME);
+        assertThat(jdbcTemplate.queryForList("SELECT first_name FROM customers", String.class))
+                .containsExactlyInAnyOrder("Anna", "Anna");
     }
 
     @Test
